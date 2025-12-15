@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Communication Coach - Professional Speech Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-microphone-alt"></i>
+                    <span>AI Communication Coach</span>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+                
+                <!-- Navigation -->
+                <nav class="nav" id="mainNav">
+                    <a href="#" class="nav-link active" data-page="landing">Home</a>
+                    <a href="#" class="nav-link" data-page="upload">Upload Analysis</a>
+                    <a href="#" class="nav-link" data-page="realtime">Real-Time Analysis</a>
+                    <a href="{{ url_for('about') }}" class="nav-link">About</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Landing Page -->
+            <section id="landing" class="page active">
+                <div class="hero">
+                    <h1 class="hero-title">
+                        Master Your Communication Skills
+                        <span class="gradient-text">with AI-Powered Analysis</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Get instant feedback on your speech patterns, body language, and presentation skills.
+                        Upload recordings or analyze in real-time for professional development.
+                    </p>
+                </div>
+
+                <div class="mode-cards">
+                    <div class="mode-card" data-page="upload">
+                        <div class="card-icon">
+                            <i class="fas fa-upload"></i>
+                        </div>
+                        <h3>Upload Analysis</h3>
+                        <p>Upload your recorded presentations, interviews, or speeches for comprehensive analysis and feedback.</p>
+                        <div class="card-features">
+                            <span><i class="fas fa-check"></i> Speech transcription</span>
+                            <span><i class="fas fa-check"></i> Filler word detection</span>
+                            <span><i class="fas fa-check"></i> Sentiment analysis</span>
+                            <span><i class="fas fa-check"></i> Body language insights</span>
+                        </div>
+                        <button class="btn btn-primary">Start Analysis</button>
+                    </div>
+
+                    <div class="mode-card" data-page="realtime">
+                        <div class="card-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3>Real-Time Analysis</h3>
+                        <p>Get live feedback during your presentations with real-time video and audio analysis.</p>
+                        <div class="card-features">
+                            <span><i class="fas fa-check"></i> Live transcription</span>
+                            <span><i class="fas fa-check"></i> Real-time metrics</span>
+                            <span><i class="fas fa-check"></i> Instant feedback</span>
+                            <span><i class="fas fa-check"></i> Performance tracking</span>
+                        </div>
+                        <button class="btn btn-primary">Start Live Session</button>
+                    </div>
+                </div>
+
+                <div class="features-section">
+                    <h2>Why Choose AI Communication Coach?</h2>
+                    <div class="features-grid">
+                        <div class="feature">
+                            <i class="fas fa-brain"></i>
+                            <h4>AI-Powered Insights</h4>
+                            <p>Advanced machine learning algorithms provide accurate analysis of your communication patterns.</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Detailed Analytics</h4>
+                            <p>Comprehensive metrics including WPM, filler words, eye contact, posture, and sentiment analysis.</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-clock"></i>
+                            <h4>Instant Results</h4>
+                            <p>Get feedback in seconds with our optimized processing pipeline and real-time analysis.</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-download"></i>
+                            <h4>Professional Reports</h4>
+                            <p>Download detailed PDF reports for your records or to share with coaches and mentors.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upload Section -->
+            <section id="upload" class="page">
+                <div class="upload-container">
+                    <div class="upload-header">
+                        <h2>Analyze Your Communication</h2>
+                        <p>Upload a video or audio file to get detailed feedback on your speaking performance</p>
+                    </div>
+
+                    <div class="upload-area" id="upload-area">
+                        <div class="upload-content">
+                            <div class="upload-icon">📁</div>
+                            <h3>Drop your file here or click to browse</h3>
+                            <p>Supports MP4, MOV, MP3, WAV and more (max 150MB)</p>
+                            <input type="file" id="file-input" accept=".mp4,.mov,.mkv,.webm,.mp3,.wav,.m4a,.aac" hidden>
+                            <button class="btn btn-primary" id="browse-btn">Choose File</button>
+                        </div>
+                    </div>
+                    <!-- Add video preview element -->
+                    <div class="video-preview" id="video-preview" style="display: none;">
+                        <video id="preview-video" controls style="max-width: 100%; max-height: 300px;"></video>
+                    </div>
+                </div>
+
+
+                    <div class="upload-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="async-mode" checked>
+                            <span class="checkmark"></span>
+                            Async processing (recommended for large files)
+                        </label>
+                    </div>
+
+                    <div class="file-info" id="file-info" style="display: none;">
+                        <div class="file-details">
+                            <div class="file-icon">📄</div>
+                            <div class="file-meta">
+                                <div class="file-name" id="file-name"></div>
+                                <div class="file-size" id="file-size"></div>
+                            </div>
+                            <button class="btn btn-ghost btn-sm" id="remove-file">✕</button>
+                        </div>
+                        <button class="btn btn-primary btn-lg" id="upload-btn">
+                            <span class="btn-text">Start Analysis</span>
+                            <span class="btn-loader" style="display: none;">
+                                <div class="spinner"></div>
+                            </span>
+                        </button>
+                    </div>
+            </section>
+
+            <!-- Real-Time Analysis Section -->
+            <section id="realtime" class="page">
+                <div class="dashboard">
+                    <div class="dashboard-grid">
+                        <!-- Video Feed Card -->
+                        <section class="card video-card">
+                            <header class="card-header">
+                                <h2><i class="fas fa-video"></i> Live Video Feed</h2>
+                                <div class="card-actions">
+                                    <button class="btn-icon" title="Fullscreen">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
+                                </div>
+                            </header>
+
+                            <div class="video-container">
+                                <video id="localVideo" autoplay playsinline muted></video>
+                                <div class="video-overlay">
+                                    <div class="recording-indicator">
+                                        <i class="fas fa-circle" style="color: var(--alert); margin-right: 5px;"></i>
+                                        <span>Live</span>
+                                    </div>
+                                    <div class="video-timer">00:00</div>
+                                </div>
+                            </div>
+
+                            <div class="controls">
+                                <button id="startBtn" class="btn btn-primary">
+                                    <i class="fas fa-play"></i> Start Session
+                                </button>
+                                <button id="stopBtn" class="btn btn-secondary stop" disabled>
+                                    <i class="fas fa-stop"></i> Stop Session
+                                </button>
+                            </div>
+
+                            <div class="status">
+                                <div id="statusIndicator" class="status-indicator"></div>
+                                <span id="statusText">Ready to start</span>
+                            </div>
+
+                            <div id="permissionRequest" class="permission-request" style="display: none;">
+                                <div class="permission-content">
+                                    <i class="fas fa-camera permission-icon"></i>
+                                    <h3>Camera and Microphone Access Required</h3>
+                                    <p>Please allow access to your camera and microphone to use the communication coach.</p>
+                                </div>
+                            </div>
+
+                            <div id="errorContainer"></div>
+                        </section>
+
+                        <!-- Performance Metrics Card -->
+                        <section class="card metrics-card">
+                            <header class="card-header">
+                                <h2><i class="fas fa-chart-line"></i> Performance Metrics</h2>
+                                <div class="card-actions">
+                                    <button class="btn-icon" title="Export Data">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </div>
+                            </header>
+
+                            <!-- Fixed metrics container structure -->
+                            <div class="metrics-container">
+                                <div class="metrics-grid">
+                            <!-- Eye Contact Card -->
+                            <div class="metric-card eye-contact">
+                                <div class="metric-icon eye-contact">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <div class="metric-title">Eye Contact</div>
+                                    <div id="eyeContactValue" class="metric-value">0%</div>
+                                </div>
+                                <div class="metric-trend">
+                                    <i class="fas fa-arrow-up"></i>
+                                </div>
+                            </div>
+
+                            <!-- Posture Card -->
+                            <div class="metric-card posture">
+                                <div class="metric-icon posture">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <div class="metric-title">Posture</div>
+                                    <div id="postureValue" class="metric-value">0%</div>
+                                </div>
+                                <div class="metric-trend">
+                                    <i class="fas fa-arrow-up"></i>
+                                </div>
+                            </div>
+
+                            <!-- Gestures Card -->
+                            <div class="metric-card gestures">
+                                <div class="metric-icon gestures">
+                                    <i class="fas fa-hands"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <div class="metric-title">Gestures</div>
+                                    <div id="gesturesValue" class="metric-value">0%</div>
+                                </div>
+                                <div class="metric-trend">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                            </div>
+
+                            <!-- Words/Min Card -->
+                            <div class="metric-card wpm">
+                                <div class="metric-icon wpm">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <div class="metric-title">Words/Min</div>
+                                    <div id="wpmValue" class="metric-value">0</div>
+                                </div>
+                                <div class="metric-trend">
+                                    <i class="fas fa-minus"></i>
+                                </div>
+                            </div>
+
+                            <!-- Filler Words Card -->
+                            <div class="metric-card fillers">
+                                <div class="metric-icon fillers">
+                                    <i class="fas fa-comment-slash"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <div class="metric-title">Filler Words</div>
+                                    <div id="fillersValue" class="metric-value">0</div>
+                                </div>
+                                <div class="metric-trend">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                            </div>
+
+                            <!-- Total Words Card -->
+                            <div class="metric-card words">
+                                <div class="metric-icon words">
+                                    <i class="fas fa-font"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <div class="metric-title">Total Words</div>
+                                    <div id="wordsValue" class="metric-value">0</div>
+                                </div>
+                                <div class="metric-trend">
+                                    <i class="fas fa-arrow-up"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                            <!-- End of metrics container -->
+
+                            <!-- NEW: Performance Visualization -->
+                            <div class="chart-container" style="margin-top: 20px; height: 200px;">
+                                <canvas id="metricsChart"></canvas>
+                            </div>
+
+                            <!-- Real-time Suggestions -->
+                            <div class="suggestions">
+                                <h3><i class="fas fa-lightbulb"></i> Real-time Suggestions</h3>
+                                <div id="suggestionsList" class="suggestions-list">
+                                    <div class="suggestion-item">
+                                        <i class="fas fa-info-circle suggestion-icon"></i>
+                                        <div class="suggestion-content">
+                                            <div class="suggestion-text">Start speaking to receive personalized suggestions</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Live Transcript Card -->
+                        <section class="card transcript-card">
+                            <header class="card-header">
+                                <h3><i class="fas fa-scroll"></i> Live Transcript</h3>
+                                <div class="card-actions">
+                                    <button class="btn-icon" title="Clear Transcript">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                    <button class="btn-icon" title="Copy Transcript">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </header>
+
+                            <div id="transcriptText" class="transcript-text">
+                                <div class="transcript-placeholder">
+                                    <i class="fas fa-microphone"></i>
+                                    <p>Transcript will appear here once you start speaking...</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Session Summary Card -->
+                        <section id="sessionSummary" class="card summary-card summary">
+                            <header class="card-header">
+                                <h3><i class="fas fa-chart-pie"></i> Session Summary</h3>
+                                <div class="card-actions">
+                                    <button class="btn btn-primary btn-sm" id="downloadRealtimeReport">
+                                        <i class="fas fa-download"></i> PDF Report
+                                    </button>
+                                </div>
+                            </header>
+
+                            <div id="summaryContent" class="summary-grid summary-content">
+                                <div class="summary-placeholder">
+                                    <i class="fas fa-clock"></i>
+                                    <p>Session summary will be generated after you complete a session</p>
+                                </div>
+                            </div>
+
+                            <!-- NEW: Sentiment Breakdown -->
+                            <div id="sentimentBreakdown" style="display: none; margin-top: 20px;">
+                                <h4 style="margin-bottom: 10px;">Sentiment Analysis</h4>
+                                <div class="sentiment-bars">
+                                    <div class="sentiment-bar positive">
+                                        <span class="sentiment-label">Positive</span>
+                                        <div class="sentiment-bar-container">
+                                            <div class="sentiment-bar-fill" data-value="0"></div>
+                                            <span class="sentiment-value">0</span>
+                                        </div>
+                                    </div>
+                                    <div class="sentiment-bar negative">
+                                        <span class="sentiment-label">Negative</span>
+                                        <div class="sentiment-bar-container">
+                                            <div class="sentiment-bar-fill" data-value="0"></div>
+                                            <span class="sentiment-value">0</span>
+                                        </div>
+                                    </div>
+                                    <div class="sentiment-bar neutral">
+                                        <span class="sentiment-label">Neutral</span>
+                                        <div class="sentiment-bar-container">
+                                            <div class="sentiment-bar-fill" data-value="0"></div>
+                                            <span class="sentiment-value">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Processing Section -->
+            <section id="processing" class="page">
+                <div class="processing-container">
+                    <div class="processing-header">
+                        <h2>Analyzing Your Communication</h2>
+                        <p>Processing your file...</p>
+                    </div>
+
+                    <div class="progress-container">
+                        <div class="progress-circle">
+                            <svg class="progress-ring" width="120" height="120">
+                                <circle class="progress-ring-bg" cx="60" cy="60" r="54" stroke-width="8"></circle>
+                                <circle class="progress-ring-fill" cx="60" cy="60" r="54" stroke-width="8"
+                                        stroke-dasharray="339.292" stroke-dashoffset="339.292"></circle>
+                            </svg>
+                            <div class="progress-text">
+                                <span id="progress-percentage">0%</span>
+                                <span>Processing</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="processing-steps">
+                        <div class="step completed" id="step-upload">
+                            <div class="step-icon">✓</div>
+                            <div class="step-content">
+                                <div class="step-title">File Uploaded</div>
+                                <div class="step-description">Your file has been received</div>
+                            </div>
+                        </div>
+                        <div class="step" id="step-transcribe">
+                            <div class="step-icon">⏳</div>
+                            <div class="step-content">
+                                <div class="step-title">Speech Recognition</div>
+                                <div class="step-description">Converting speech to text</div>
+                            </div>
+                        </div>
+                        <div class="step" id="step-analyze">
+                            <div class="step-icon">⏳</div>
+                            <div class="step-content">
+                                <div class="step-title">Communication Analysis</div>
+                                <div class="step-description">Analyzing tone, filters, and body language</div>
+                            </div>
+                        </div>
+                        <div class="step" id="step-complete">
+                            <div class="step-icon">⏳</div>
+                            <div class="step-content">
+                                <div class="step-title">Generating Report</div>
+                                <div class="step-description">Preparing your personalized feedback</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="processing-actions">
+                        <a href="#" class="cancel-link" id="cancel-btn">Cancel Analysis</a>
+                    </div>
+                </div>
+            </section>
+            <!-- Results Section -->
+            <section id="results" class="page">
+                <div class="results-container">
+                    <div class="results-header">
+                        <h2>Your Communication Analysis</h2>
+                        <div class="results-actions">
+                            <button class="btn btn-outline" id="download-report-btn">
+                                📥 Download Report
+                            </button>
+                            <button class="btn btn-primary" id="new-analysis-btn">
+                                New Analysis
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Overall Score Card -->
+                    <div class="score-card">
+                        <div class="score-main">
+                            <div class="score-circle">
+                                <svg class="score-ring" width="100" height="100">
+                                    <circle class="score-ring-bg" cx="50" cy="50" r="45"></circle>
+                                    <circle class="score-ring-fill" cx="50" cy="50" r="45" id="score-ring"></circle>
+                                </svg>
+                                <div class="score-text">
+                                    <span id="overall-score">0</span>
+                                    <span class="score-label">Overall</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="score-details">
+                            <div class="score-item">
+                                <span class="score-label">Speaking Rate</span>
+                                <span class="score-value" id="wpm-score">0 WPM</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="score-label">Filler Words</span>
+                                <span class="score-value" id="filler-score">0/min</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="score-label">Eye Contact</span>
+                                <span class="score-value" id="eye-contact-score">0%</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="score-label">Sentiment</span>
+                                <span class="score-value" id="sentiment-score">Neutral</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NEW: Performance Visualization -->
+                    <div class="card" style="margin-bottom: 2rem;">
+                        <h3>Performance Overview</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Metrics -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <h3>Speech Analysis</h3>
+                            <div class="metric-content" id="speech-metrics">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <h3>Visual Presence</h3>
+                            <div class="metric-content" id="visual-metrics">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <h3>Emotional Tone</h3>
+                            <div class="metric-content" id="emotion-metrics">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div class="recommendations-card">
+                        <h3>Personalized Recommendations</h3>
+                        <div class="recommendations-list" id="recommendations-list">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Transcript Preview -->
+                    <div class="transcript-card">
+                        <h3>Transcript Preview</h3>
+                        <div class="transcript-content" id="transcript-content">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section id="error" class="page">
+                <div class="error-container">
+                    <div class="error-icon">⚠️</div>
+                    <h2>Analysis Failed</h2>
+                    <p id="error-message">Something went wrong during the analysis.</p>
+                    <div class="error-details" id="error-details" style="display: none;">
+                        <details>
+                            <summary>Technical Details</summary>
+                            <pre id="error-stack"></pre>
+                        </details>
+                    </div>
+                    <div class="error-actions">
+                        <button class="btn btn-primary" id="retry-btn">Try Again</button>
+                        <button class="btn btn-outline" id="back-to-upload-btn">Back to Upload</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-content">
+            <!-- Brand and Copyright -->
+            <div class="footer-section">
+                <h3 class="footer-brand">AI Communication Coach</h3>
+                <p class="footer-copyright">© 2024 Muhammad Zaid. All rights reserved.</p>
+                <p class="footer-description">Powered by advanced AI analysis.</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-section">
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/analyze">Upload Analysis</a></li>
+                    <li><a href="/realtime">Real-Time Analysis</a></li>
+                    <li><a href="/about">About Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Connect -->
+            <div class="footer-section">
+                <h4 class="footer-heading">Connect</h4>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/muhammad-zaid-tahir-3a6160362" target="_blank" aria-label="LinkedIn">
+                        LinkedIn
+                    </a>
+                    <a href="https://github.com/zaid-mian" target="_blank" aria-label="GitHub">
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <!-- Loading Overlay
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+    </div> -->
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

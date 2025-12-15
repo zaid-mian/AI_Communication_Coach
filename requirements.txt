@@ -1,0 +1,15 @@
+transformers
+torch
+faster-whisper
+flask
+flask-socketio
+opencv-python
+mediapipe
+numpy
+matplotlib
+fpdf
+pydub
+soundfile
+scipy
+filelock
+spellchecker

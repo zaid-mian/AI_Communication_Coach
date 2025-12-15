@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - AI Communication Coach</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #166088;
+            --accent-color: #4fc3f7;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.6rem;
+        }
+
+        .nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link.active:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-color);
+            border-radius: 3px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .hamburger-line {
+            width: 25px;
+            height: 3px;
+            background-color: var(--dark-color);
+            margin: 3px 0;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 30px;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-icon {
+            font-size: 1.5rem;
+            color: white;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        .social-icon:hover {
+            color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .feature-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            margin-bottom: 20px;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .tech-stack {
+            background-color: var(--light-color);
+            padding: 40px 0;
+        }
+
+        .tech-icon {
+            font-size: 2rem;
+            margin: 10px;
+            color: var(--primary-color);
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 30px;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 15px auto 0;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-primary {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Mobile-specific adjustments */
+        @media (max-width: 768px) {
+            /* Header Mobile Styles */
+            .header-content {
+                flex-wrap: wrap;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .nav {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                gap: 0;
+                margin-top: 15px;
+            }
+
+            .nav.active {
+                display: flex;
+            }
+
+            .nav-link {
+                padding: 12px 0;
+                border-bottom: 1px solid #eee;
+            }
+
+            /* Hero Section */
+            .hero-section {
+                padding: 40px 0;
+            }
+
+            .profile-img {
+                width: 120px;
+                height: 120px;
+            }
+
+            .display-4 {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .tech-icon {
+                font-size: 1.8rem;
+            }
+
+            .btn {
+                width: 100%;
+                margin: 8px 0;
+            }
+
+            .social-icons-container {
+                display: flex;
+                justify-content: center;
+                margin: 20px 0;
+            }
+
+            /* Stack columns on mobile */
+            .mobile-stack {
+                flex-direction: column-reverse;
+            }
+
+            /* Improve spacing for mobile */
+            .mobile-spacing {
+                padding: 30px 0;
+            }
+
+            /* Center align text on mobile */
+            .mobile-center {
+                text-align: center;
+            }
+
+            /* Adjust font sizes for mobile */
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.7rem;
+            }
+
+            h3 {
+                font-size: 1.4rem;
+            }
+
+            .lead {
+                font-size: 1rem;
+            }
+
+            /* Improve touch targets */
+            .btn, .social-icon {
+                min-height: 44px;
+                min-width: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+
+            .hero-section {
+                padding: 30px 0;
+            }
+
+            .display-4 {
+                font-size: 1.8rem;
+            }
+
+            .profile-img {
+                width: 100px;
+                height: 100px;
+            }
+
+            .logo span {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-microphone-alt"></i>
+                    <span>AI Communication Coach</span>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+
+                <!-- Navigation -->
+                <nav class="nav" id="mainNav">
+                    <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+                    <a href="{{ url_for('index') }}#upload" class="nav-link">Upload Analysis</a>
+                    <a href="{{ url_for('index') }}#realtime" class="nav-link">Real-Time Analysis</a>
+                    <a href="{{ url_for('about') }}" class="nav-link active">About</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-md-10">
+                    <img src="{{ url_for('static', filename='images/zaid.jpg') }}" alt="Muhammad Zaid" class="profile-img rounded-circle mb-3">
+                    <h1 class="display-4 fw-bold mb-2">Muhammad Zaid Tahir</h1>
+                    <p class="lead mb-3">AI/ML Developer & Computer Science Student</p>
+                    <p class="mb-3">Creator of AI Communication Coach - An intelligent system for improving public speaking and communication skills</p>
+                    <div class="social-icons-container">
+                        <a href="https://www.linkedin.com/in/muhammad-zaid-tahir-3a6160362" target="_blank" class="social-icon">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://github.com/zaid-mian" target="_blank" class="social-icon">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Overview -->
+    <section class="py-4 mobile-spacing">
+        <div class="container">
+            <div class="row justify-content-center mb-4">
+                <div class="col-lg-8 col-md-10 text-center">
+                    <h2 class="section-title">About AI Communication Coach</h2>
+                    <p class="lead">A comprehensive AI-powered platform designed to analyze and improve communication skills through multimodal analysis.</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="feature-card card h-100 p-3">
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+                                <i class="fas fa-video tech-icon"></i>
+                            </div>
+                            <h3 class="h4 card-title text-center">Video Analysis</h3>
+                            <p class="card-text">Real-time evaluation of eye contact, posture, and gestures using advanced computer vision with MediaPipe for precise body tracking.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <div class="feature-card card h-100 p-3">
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+                                <i class="fas fa-microphone tech-icon"></i>
+                            </div>
+                            <h3 class="h4 card-title text-center">Audio Processing</h3>
+                            <p class="card-text">Sophisticated speech analysis using Whisper for transcription, filler word detection, sentiment analysis, and emotion recognition from vocal patterns.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <div class="feature-card card h-100 p-3">
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+                                <i class="fas fa-chart-line tech-icon"></i>
+                            </div>
+                            <h3 class="h4 card-title text-center">Performance Metrics</h3>
+                            <p class="card-text">Comprehensive scoring system evaluating speaking pace, clarity, confidence, and composure with actionable insights for improvement.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <div class="feature-card card h-100 p-3">
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+                                <i class="fas fa-file-pdf tech-icon"></i>
+                            </div>
+                            <h3 class="h4 card-title text-center">Detailed Reporting</h3>
+                            <p class="card-text">Automated PDF report generation with visualizations, transcript analysis, and personalized recommendations for skill enhancement.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Stack -->
+    <section class="tech-stack">
+        <div class="container">
+            <div class="row justify-content-center mb-4">
+                <div class="col-lg-8 col-md-10 text-center">
+                    <h2 class="section-title">Technical Architecture</h2>
+                    <p class="lead">Built with cutting-edge technologies for optimal performance and accuracy</p>
+                </div>
+            </div>
+
+            <div class="row text-center">
+                <div class="col-6 col-md-3 mb-4">
+                    <i class="fab fa-python tech-icon"></i>
+                    <h4>Python</h4>
+                    <p class="small">Backend Logic</p>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <i class="fas fa-brain tech-icon"></i>
+                    <h4>Whisper</h4>
+                    <p class="small">Speech Recognition</p>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <i class="fas fa-project-diagram tech-icon"></i>
+                    <h4>MediaPipe</h4>
+                    <p class="small">Pose & Face Tracking</p>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <i class="fas fa-chart-bar tech-icon"></i>
+                    <h4>Matplotlib</h4>
+                    <p class="small">Data Visualization</p>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <i class="fas fa-flask tech-icon"></i>
+                    <h4>Flask</h4>
+                    <p class="small">Web Framework</p>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <i class="fas fa-database tech-icon"></i>
+                    <h4>SQLite</h4>
+                    <p class="small">Data Storage</p>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <i class="fab fa-js-square tech-icon"></i>
+                    <h4>JavaScript</h4>
+                    <p class="small">Frontend Interactivity</p>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <i class="fas fa-code tech-icon"></i>
+                    <h4>WebSockets</h4>
+                    <p class="small">Real-time Communication</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Developer Info -->
+    <section class="py-4 mobile-spacing">
+        <div class="container">
+            <div class="row align-items-center mobile-stack">
+                <div class="col-lg-6 mobile-center">
+                    <h2 class="section-title">About the Developer</h2>
+                    <p>I'm Muhammad Zaid, a Computer Science student at the University of Agriculture, pursuing my passion for Artificial Intelligence and Machine Learning.</p>
+                    <p>This project represents my journey into AI engineering, combining multiple disciplines including computer vision, natural language processing, and real-time web applications.</p>
+                    <p>As a solo developer, I designed, implemented, and deployed this comprehensive system to demonstrate practical applications of AI in improving human communication skills.</p>
+                    <p>My technical interests include deep learning, computer vision, and building intelligent systems that solve real-world problems.</p>
+                    <div class="mt-4">
+                        <a href="https://www.linkedin.com/in/muhammad-zaid-tahir-3a6160362" target="_blank" class="btn btn-primary">
+                            <i class="fab fa-linkedin me-2"></i> Connect on LinkedIn
+                        </a>
+                        <a href="https://github.com/zaid-mian" target="_blank" class="btn btn-outline-primary">
+                            <i class="fab fa-github me-2"></i> View GitHub
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center mt-4 mt-lg-0">
+                    <img src="{{ url_for('static', filename='images/zaid.jpg') }}" alt="Muhammad Zaid" class="profile-img rounded-circle">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-4 bg-light mobile-spacing">
+        <div class="container text-center">
+            <h2 class="mb-3">Experience AI-Powered Communication Coaching</h2>
+            <p class="lead mb-3">Try the AI Communication Coach to enhance your public speaking and presentation skills</p>
+            <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-rocket me-2"></i> Launch Application
+            </a>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Mobile menu toggle functionality
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const nav = document.getElementById('mainNav');
+            const menuBtn = document.getElementById('mobileMenuBtn');
+
+            if (!nav.contains(event.target) && !menuBtn.contains(event.target) && window.innerWidth <= 768) {
+                nav.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
